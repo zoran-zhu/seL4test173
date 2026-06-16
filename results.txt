@@ -1,0 +1,277 @@
+Welcome to minicom 2.10
+
+OPTIONS: 
+Compiled on Feb 22 2025, 10:10:35.
+Port /dev/cu.usbserial-0001, 15:28:22 [F]
+
+Press Meta-Z for help on special keys
+
+Shut down slave cores done!
+
+UEFI-EDK2 loongson Initializing...
+
+POSTCODE=<0x00>
+
+CPU Type: 3A5000-HV
+CPU Version: 00000043
+CPU Level: 0000000f
+CPU SRAM: 80150041
+Node 00000000
+N Voltage  write :
+v ctrl end
+
+N Voltage  read :
+000004e3
+
+P Voltage write :
+io ctrl end
+
+(0x1fe00190)  : 0000528200000000
+CPU CLK SEL : 00000002
+MEM CLK SEL : 00000014
+HT CLK SEL : 00000014
+
+POSTCODE=<0x01>
+
+POSTCODE=<0x02>
+Disable HT0 clock
+Change the scale of HT1 clock
+Change the scale of LS132 clock
+Soft CLK SEL adjust begin
+CORE & NODE:08110f85
+HT :00000000Loongson3Ht1Addr32Trans End
+
+POSTCODE=<0x06>
+Copy Sec code to SCache-As-Ram.
+Copy PEI code to SCache-As-Ram.
+
+POSTCODE=<0x07>
+
+***** Ls7a2000Ppi Version v1.6.8 *****
+
+
+***** LsRcCorePpi                Version v1.0 *****
+
+
+***** LsRcCorePpi/ChipCfgPpi     Version v1.0 *****
+
+
+***** LsRcCorePpi/CustomedCfgPpi Version v0.2 *****
+
+open 3A ht rx space
+Disable 3A HT dw_write.
+Set 3A HT int, using 8 bit int.
+Set 350 HT EXT int allow, allow kernel to use EXT_IOI.
+Open 7A HT RX space
+Open 7A HT RX win0 space
+Open 7A HT RX win1 space
+Enable 7A HT Post space
+Disable 7A HT dw_write.
+Enable 7A HT configure access
+PRG config begin
+PRG config done
+pcie F1 X4 mode
+pcie H X8 mode
+pcie G0 X8 mode
+pcie F0 X4 mode
+pcie phy cfg F0
+wait phy status ok!
+start the PCIE PHY configuration...
+MIPHY apb cfg pass
+complete PCIE PHY configuration !
+dev 9 init begin... 
+device linked in X4 mode GEN3
+pcie phy cfg F1
+wait phy status ok!
+start the PCIE PHY configuration...
+MIPHY apb cfg pass
+complete PCIE PHY configuration !
+dev 13 init begin... 
+link train fail
+pcie phy cfg H
+wait phy status ok!
+start the PCIE PHY configuration...
+MIPHY apb cfg pass
+complete PCIE PHY configuration !
+dev 19 init begin... 
+link train fail
+pcie phy cfg G0
+wait phy status ok!
+start the PCIE PHY configuration...
+MIPHY apb cfg pass
+complete PCIE PHY configuration !
+dev 15 init begin... 
+link train fail
+dev 16 init begin... 
+link train fail
+SMC Fw Ver: V1.2.0-240523-Release.
+SMC InitMsg: 0x31001164, (3A5000, PowerOn).
+SMC dvfs, voltage: 6-1050, 8-950, 10-850.
+SMC mps chip Name: mps2978, format: mv.
+SMC dvfs, chip: i2c, 0x6b, 10.
+SMC dvfs, disable.
+Publish Memory Initialize done.
+[INFO] Boot finished, jump to seL4 kernel entry...
+                                                  ELF-loader started on (HART 0) (NODES 1)
+  paddr=[9000000002000000..900000000227908f]
+Looking for DTB in CPIO archive...found at 90000000020d9880.
+Loaded DTB from 90000000020d9880.
+   paddr=[92044000..92047fff]
+ELF-loading image 'kernel' to 90000000
+  paddr=[90000000..92043fff]
+  vaddr=[ffff810000000000..ffff810002043fff]
+  virt_entry=ffff810000000000
+ELF-loading image 'sel4test-driver' to 92048000
+  paddr=[92048000..92643fff]
+  vaddr=[120000000..1205fbfff]
+  virt_entry=12000db44
+Enabling MMU and paging
+setting trap entry
+Jumping to kernel-image entry point...
+
+kernel_phys_region_start: 90000000
+kernel_phys_region_end: 92044000
+kernel_phys_virt_offset: 7f0090000000
+kernel_virt_entry: ffff810000000000
+ui_phys_region_start: 92048000
+ui_phys_region_end: 92644000
+ui_phys_virt_offset: ffffffff72048000
+ui_virt_entry: 12000db44
+dtb physical address: 92044000
+dtb size: 1320
+Initializing local IRQ and extend io interrupt controller...
+loongarch cpucfg17: 0x6080003
+l1 cache line size: 2^6 Bytes
+euen: 0
+ecfg: 800
+estat: 800
+Bootstrapping kernel
+Initializing loongson 7A1000 interrupt controller...
+available phys memory regions: 1
+  [90000000..180000000]
+reserved virt address space regions: 3
+  [ffff800090000000..ffff800092044000]
+  [ffff800092044000..ffff800092044528]
+  [ffff800092048000..ffff800092644000]
+Booting all finished, dropped to user space
+========================================
+Warning: using printf before serial is set up. This only works as your
+printf is backed by seL4_Debug_PutChar()
+=rintf is backed by seL4_Debug_PutChar()
+  seL4 Test Runner - Initializing
+========================================
+  Initialization complete.
+
+
+========================================
+  TEST A10: 任务描述符初始化
+========================================
+  任务创建成功
+  任务描述符:
+    TCB cap:        0x338
+    PD cap:         0x244
+  app: started (argc=0
+Warning: using printf before serial is set up. This only works as your
+printf is backed by s  CSpace cap:     0x242
+    IPC buffer:     0x10000000
+    Stack pointer:  0x10017e10
+  [PASS] A10
+
+===========eL4_Debug_PutChar()
+arintf is backed by )
+app: entering idle loop
+=============================
+  TEST A11: 父子任务关系维护
+========================================
+  父任务创建成功, TCB=0x41f
+  子任务创建成功, TCB=0x580
+app: started (argc=1
+Warning: using printf before serial is set up. This only works as your
+printf is backapp: started (argc=0
+Warning: using printf before serial is set up. This only works as your
+printf is backed by seed by seL4_Debug_PutChar()
+arintf is backed by )
+app: calling endpoint cap=0x8, will block
+  收到子任务 IPC, bL4_Debug_PutChar()
+arintf is backed by )
+app: entering idle loop
+adge=0x61 (继承自父任务)
+  父任务 PD cap:     0x321
+  子任务 PD cap:     0x47d
+  子任务继承端点 app: got reply, entering idle
+cap (badge=0x61): 0x8
+  [PASS] A11
+
+========================================
+  TEST A12: 任务清理资源
+========================================
+  任务创建成功, TCB=0x65f
+  任务已挂起
+  任务已删除 (原TCB cap=0x65f)
+  [PASS] A12
+
+========================================
+  TEST A13: 任务状态转换
+========================================
+  任务配置成功, TCB=0x754
+  任务已启动 (就绪 -> 运行)
+app: started (argc=1
+Warning: using printf before serial is set up. This only works as your
+pr  任务运行中, 即将�intf is backed by seL4_Debug_PutChar()
+arintf is backed by )
+app: calling endpoint cap=0x8, will block
+��过 seL4_Call 阻塞
+  等待任务 IPC (任务应已阻塞)...
+  收到 IPC, badge=0x61 (运行 -> 阻塞)
+  已app: got reply, entering i Reply (阻塞 -> 就绪 -> 运行)
+  状态转换: 就绪 -> 运行 -> 阻塞(IPC) -> 就绪 -> 运行
+  [PASS] dle
+A13
+
+========================================
+  TEST A14: 任务调度
+========================================
+  � 10 个不同优先级任务:
+    任务0: priority=255 TCB=0x8b2
+app: started (argc=0
+Warning: using printf before serial is set up. This only works as your
+printf is back    任务1: priority=254 TCB=0x9ed by seL4_Debug_PutChar()
+arintf is backed by )
+app: entering idle loop
+97
+    任务2: priority=253 TCB=0xafa
+    任务3: priority=252 TCB=0xbde
+    任务4: priority=251 TCB=0xd3e
+    任务5: priority=250 TCB=0xe25
+    任务6: priority=249 TCB=0xf0b
+    任务7: priority=248 TCB=0x1062
+    任务8: priority=247 TCB=0x114e
+    任务9: priority=246 TCB=0x12a9
+
+  调度器状态:
+Dumping all tcbs!
+Name                                            State           IP                       Prio    Core
+--------------------------------------------------------------------------------------
+                                  A14_t9                restart 0x1200001d8                      246    0
+                                  A14_t8                restart 0x1200001d8                      247    0
+                                  A14_t7                restart 0x1200001d8                      248    0
+                                  A14_t6                restart 0x1200001d8                      249    0
+                                  A14_t5                restart 0x1200001d8                      250    0
+                                  A14_t4                restart 0x1200001d8                      251    0
+                                  A14_t3                restart 0x1200001d8                      252    0
+                                  A14_t2                restart 0x1200001d8                      253    0
+                                  A14_t1                restart 0x1200001d8                      254    0
+                                  A14_t0                running 0x1200006fc                      255    0
+                                       8                running 0x1200006fc                      255    0
+                                       8                running 0x1200006fc                      255    0
+                              A11_parent                running 0x1200006fc                      255    0
+                                A10_task                running 0x1200006fc                      255    0
+                             idle_thread                   idle 0                          0    0
+                             root_thread                running 0x120000730                      255    0
+
+  高优先级任务先运行, 低优先级任务后运行
+  [PASS] A14
+
+========================================
+  SUMMARY: 5 passed, 0 failed
+========================================

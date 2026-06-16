@@ -1,0 +1,1 @@
+docker cp seL4_loong:/root/sel4test-realhd202503/build/images/sel4test-driver-image-loongarch-3A5000 /Volumes/UEFI/seL4-Image-LoongArch

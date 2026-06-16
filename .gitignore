@@ -1,13 +1,16 @@
 #
-# Copyright 2014, General Dynamics C4 Systems
-#
 # SPDX-License-Identifier: GPL-2.0-only
 #
 
-# generated python bytecode
-*.pyc
+# ===== Build =====
+build*/
+init-build.sh
 
-# latex generated files
+# ===== Python =====
+*.pyc
+__pycache__/
+
+# ===== LaTeX =====
 *.aux
 *.log
 *.out
@@ -17,22 +20,27 @@
 *.blg
 *.toc
 *.mpx
-build*
-*_old
-.repo
 
-tools/parsetab.py
+# ===== IDE / Editor =====
+.vscode/
+.idea/
+.history/
+.claude/
+
+# ===== Emacs =====
+*~
+
+# ===== Backup / Old =====
+*_old/
+*.backup
+
+# ===== Repo tool =====
+.repo/
+
+# ===== Generated =====
 manual/env.tex
 manual/manual.pdf
 manual/stage
 manual/doxygen-output
 manual/generated
-.vscode
-.history
-.idea
-
-# Emacs backups
-*~
-
-# backup
-*.backup
+tools/parsetab.py
