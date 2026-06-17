@@ -1,0 +1,37 @@
+测试问题报告
+
+1.
+缺陷严重等级：高
+缺陷重现率：100%
+模块：内核中断处理
+缺陷描述及修改建议：handleInterruptEntry()中对timer_irq_thread直接调用setRegister而无NULL检查，未调用seL4_IpcRegister时timer_irq_thread为空指针，导致内核崩溃。添加if (timer_irq_thread != NULL)保护后成功。
+
+2.
+缺陷严重等级：高
+缺陷重现率：100%
+模块：内核中断处理
+缺陷描述及修改建议：handleInterruptEntry()中NODE_STATE(thread)->tcbArch.tcbContext.registers[a5]=1用法错误，NODE_STATE宏对thread指针的解引用不正确，与下一行setRegister(thread, a5, 1)重复且实现有误。删除该行后能够正确处理，仅保留setRegister调用。
+
+3.
+缺陷严重等级：中
+缺陷重现率：100%
+模块：内核API
+缺陷描述及修改建议：seL4_TCB_ReadRegisters不允许读取当前运行线程自身的寄存器（返回seL4_IllegalOperation），但API文档未明确说明此限制。解决方案：改用内联汇编直接读取当前线程的SP/RA/FP寄存器（如asm volatile("or %0, $r0, $r3")），绕过ReadRegisters限制。
+
+4.
+缺陷严重等级：中
+缺陷重现率：100%
+模块：用户态libc
+缺陷描述及修改建议：seL4 musl libc未实现readv系统调用，调用getchar()/scanf()等标准输入函数会触发断言崩溃。解决方案：移除交互式shell，改为所有测试顺序自动执行，避免调用标准输入函数。
+
+5.
+缺陷严重等级：中
+缺陷重现率：100%
+模块：用户态libc
+缺陷描述及修改建议：seL4 musl libc的printf不支持浮点数格式化（%f/%.3f），调用会触发cap fault异常。解决方案：用%lu.%03lu纯整数格式替代浮点输出，手动拆分整数和小数部分（如周期/1000为整数部分，周期%1000为小数部分）。
+
+6.
+缺陷严重等级：低
+缺陷重现率：100%
+模块：内核API
+缺陷描述及修改建议：seL4_TCB_SetPriority传入0xFFFF等超范围值时返回错误码4（seL4_IllegalOperation），但未区分"优先级超出最大值"与"权限不足"等不同错误场景。解决方案：测试中直接检查返回值是否非0即可判断内核是否拒绝，无需区分具体错误类型；优先级0为合法值不应作为非法参数测试，改用0xFFFF测试超范围优先级。

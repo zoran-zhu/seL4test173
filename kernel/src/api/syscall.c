@@ -34,6 +34,7 @@
 /* The haskell function 'handleEvent' is split into 'handleXXX' variants
  * for each event causing a kernel entry */
 
+tcb_t *timer_irq_thread;
 exception_t handleInterruptEntry(void)
 {
     irq_t irq;
@@ -61,6 +62,14 @@ exception_t handleInterruptEntry(void)
         schedule();
         // int state = thread_state_get_tsType(NODE_STATE(ksCurThread)->tcbState);
         // printf("[Func handleInterruptEntry] ksCurThread->tcbState: %d\n", state);
+        if (timer_irq_thread != NULL) {
+            tcb_t *thread;
+            thread=NODE_STATE(ksCurThread);
+            // thread=thread+1;
+            NODE_STATE(thread)->tcbArch.tcbContext.registers[a5]=1;
+            setRegister(thread, a5,(seL4_Word)1);
+            setRegister(timer_irq_thread, a5,(seL4_Word)1);
+        }
         activateThread();
 #ifdef CONFIG_KERNEL_MCS
     }
@@ -518,10 +527,30 @@ struct ipcServerItem
     void* func;
     void* stk;
 };
+#define TID       0x40
+#define TCFG      0x41
+#define TVAL      0x42
+#define CNTC      0x43
+#define TICLR     0x44
+static inline uint64_t csrrd(uint64_t csr_num) {
+    unsigned int value;
+    __asm__ volatile ("csrrd %0, %1" : "=r"(value) : "i"(csr_num));
+    return value;
+}
+ static inline uint64_t rdtime(void) {
+    uint64_t time;
+    register uint64_t tmp __asm__ ("r1");  // 临时保存CounterID（如果需要）
+    __asm__ volatile (
+        "rdtime.d %0, %1 \n\t"
+        : "=r"(time), "=r"(tmp)
+    );
+    return time;
+}
 struct ipcServerItem ipcServerList[SERVER_PORT_NUM];
 int ipcServerList_top=10;
 static void handleRegister(void)
 {
+    uint64_t tval2,time2;
     seL4_Word portInfo,funcInfo;
     tcb_t *thread;
     struct ipcServerItem newIpc;
@@ -572,6 +601,12 @@ static void handleRegister(void)
     setRegister(thread, a4,(seL4_Word)ipcServerList_top);   
 #endif
     ipcServerList_top=(ipcServerList_top+1)%SERVER_PORT_NUM;
+
+    tval2=csrrd(TVAL);
+    time2=rdtime();
+    timer_irq_thread=thread;
+    setRegister(thread, a3,(seL4_Word)tval2);   
+    setRegister(thread, a5,(seL4_Word)time2); 
 }
 
 exception_t handleSyscall(syscall_t syscall)

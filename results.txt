@@ -1,277 +1,483 @@
-Welcome to minicom 2.10
-
-OPTIONS: 
-Compiled on Feb 22 2025, 10:10:35.
-Port /dev/cu.usbserial-0001, 15:28:22 [F]
-
-Press Meta-Z for help on special keys
-
-Shut down slave cores done!
-
-UEFI-EDK2 loongson Initializing...
-
-POSTCODE=<0x00>
-
-CPU Type: 3A5000-HV
-CPU Version: 00000043
-CPU Level: 0000000f
-CPU SRAM: 80150041
-Node 00000000
-N Voltage  write :
-v ctrl end
-
-N Voltage  read :
-000004e3
-
-P Voltage write :
-io ctrl end
-
-(0x1fe00190)  : 0000528200000000
-CPU CLK SEL : 00000002
-MEM CLK SEL : 00000014
-HT CLK SEL : 00000014
-
-POSTCODE=<0x01>
-
-POSTCODE=<0x02>
-Disable HT0 clock
-Change the scale of HT1 clock
-Change the scale of LS132 clock
-Soft CLK SEL adjust begin
-CORE & NODE:08110f85
-HT :00000000Loongson3Ht1Addr32Trans End
-
-POSTCODE=<0x06>
-Copy Sec code to SCache-As-Ram.
-Copy PEI code to SCache-As-Ram.
-
-POSTCODE=<0x07>
-
-***** Ls7a2000Ppi Version v1.6.8 *****
-
-
-***** LsRcCorePpi                Version v1.0 *****
-
-
-***** LsRcCorePpi/ChipCfgPpi     Version v1.0 *****
-
-
-***** LsRcCorePpi/CustomedCfgPpi Version v0.2 *****
-
-open 3A ht rx space
-Disable 3A HT dw_write.
-Set 3A HT int, using 8 bit int.
-Set 350 HT EXT int allow, allow kernel to use EXT_IOI.
-Open 7A HT RX space
-Open 7A HT RX win0 space
-Open 7A HT RX win1 space
-Enable 7A HT Post space
-Disable 7A HT dw_write.
-Enable 7A HT configure access
-PRG config begin
-PRG config done
-pcie F1 X4 mode
-pcie H X8 mode
-pcie G0 X8 mode
-pcie F0 X4 mode
-pcie phy cfg F0
-wait phy status ok!
-start the PCIE PHY configuration...
-MIPHY apb cfg pass
-complete PCIE PHY configuration !
-dev 9 init begin... 
-device linked in X4 mode GEN3
-pcie phy cfg F1
-wait phy status ok!
-start the PCIE PHY configuration...
-MIPHY apb cfg pass
-complete PCIE PHY configuration !
-dev 13 init begin... 
-link train fail
-pcie phy cfg H
-wait phy status ok!
-start the PCIE PHY configuration...
-MIPHY apb cfg pass
-complete PCIE PHY configuration !
-dev 19 init begin... 
-link train fail
-pcie phy cfg G0
-wait phy status ok!
-start the PCIE PHY configuration...
-MIPHY apb cfg pass
-complete PCIE PHY configuration !
-dev 15 init begin... 
-link train fail
-dev 16 init begin... 
-link train fail
-SMC Fw Ver: V1.2.0-240523-Release.
-SMC InitMsg: 0x31001164, (3A5000, PowerOn).
-SMC dvfs, voltage: 6-1050, 8-950, 10-850.
-SMC mps chip Name: mps2978, format: mv.
-SMC dvfs, chip: i2c, 0x6b, 10.
-SMC dvfs, disable.
-Publish Memory Initialize done.
-[INFO] Boot finished, jump to seL4 kernel entry...
-                                                  ELF-loader started on (HART 0) (NODES 1)
-  paddr=[9000000002000000..900000000227908f]
-Looking for DTB in CPIO archive...found at 90000000020d9880.
-Loaded DTB from 90000000020d9880.
-   paddr=[92044000..92047fff]
-ELF-loading image 'kernel' to 90000000
-  paddr=[90000000..92043fff]
-  vaddr=[ffff810000000000..ffff810002043fff]
-  virt_entry=ffff810000000000
-ELF-loading image 'sel4test-driver' to 92048000
-  paddr=[92048000..92643fff]
-  vaddr=[120000000..1205fbfff]
-  virt_entry=12000db44
-Enabling MMU and paging
-setting trap entry
-Jumping to kernel-image entry point...
-
-kernel_phys_region_start: 90000000
-kernel_phys_region_end: 92044000
-kernel_phys_virt_offset: 7f0090000000
-kernel_virt_entry: ffff810000000000
-ui_phys_region_start: 92048000
-ui_phys_region_end: 92644000
-ui_phys_virt_offset: ffffffff72048000
-ui_virt_entry: 12000db44
-dtb physical address: 92044000
-dtb size: 1320
-Initializing local IRQ and extend io interrupt controller...
-loongarch cpucfg17: 0x6080003
-l1 cache line size: 2^6 Bytes
-euen: 0
-ecfg: 800
-estat: 800
-Bootstrapping kernel
-Initializing loongson 7A1000 interrupt controller...
-available phys memory regions: 1
-  [90000000..180000000]
-reserved virt address space regions: 3
-  [ffff800090000000..ffff800092044000]
-  [ffff800092044000..ffff800092044528]
-  [ffff800092048000..ffff800092644000]
-Booting all finished, dropped to user space
 ========================================
-Warning: using printf before serial is set up. This only works as your
-printf is backed by seL4_Debug_PutChar()
-=rintf is backed by seL4_Debug_PutChar()
-  seL4 Test Runner - Initializing
+  TEST 1: 任务描述符初始化
 ========================================
-  Initialization complete.
-
-
-========================================
-  TEST A10: 任务描述符初始化
-========================================
+  [1.1] 正常创建任务...
   任务创建成功
   任务描述符:
-    TCB cap:        0x338
-    PD cap:         0x244
-  app: started (argc=0
-Warning: using printf before serial is set up. This only works as your
-printf is backed by s  CSpace cap:     0x242
-    IPC buffer:     0x10000000
-    Stack pointer:  0x10017e10
-  [PASS] A10
+    任务控制块权能:    0x338
+    地址空间权能:     0x244
+    权能空间权能:     0x242
+    IPC缓冲区地址:    0x10000000
+    栈指针:           0x10017e10
+  [PASS] 1.1: 正常创建
 
-===========eL4_Debug_PutChar()
-arintf is backed by )
-app: entering idle loop
-=============================
-  TEST A11: 父子任务关系维护
-========================================
-  父任务创建成功, TCB=0x41f
-  子任务创建成功, TCB=0x580
-app: started (argc=1
-Warning: using printf before serial is set up. This only works as your
-printf is backapp: started (argc=0
-Warning: using printf before serial is set up. This only works as your
-printf is backed by seed by seL4_Debug_PutChar()
-arintf is backed by )
-app: calling endpoint cap=0x8, will block
-  收到子任务 IPC, bL4_Debug_PutChar()
-arintf is backed by )
-app: entering idle loop
-adge=0x61 (继承自父任务)
-  父任务 PD cap:     0x321
-  子任务 PD cap:     0x47d
-  子任务继承端点 app: got reply, entering idle
-cap (badge=0x61): 0x8
-  [PASS] A11
+  [1.2] 异常测试: 超过内存...
+sel4test: vka_alloc_object_at_maybe_dev@object.h:47 Failed to allocate cslot: error 1
+sel4test: create_cspace@process.c:442 Failed to create cspace: 1
+
+  第 27 个进程配置失败, 返回值=-1 (资源耗尽)
+  成功创建了 26 个进程后资源耗尽, 内核正确返回错误
+  [PASS] 1.2: 超过内存异常处理正确
+
+  [1.3] 异常测试: 不合法参数(优先级=0xFFFF)...
+<<seL4(CPU 0) [decodeSetPriority/1168 T0xffff80017ffdc200 "root_thread" @1200007a0]: TCB SetPriority: Requested priority 65535 t>
+  设置优先级0xFFFF: 返回值=4
+  内核拒绝超范围优先级0xFFFF(不合法参数)
+  [PASS] 1.3: 不合法参数异常处理正确
+
+  [PASS] TEST 1: 全部子测试完成
 
 ========================================
-  TEST A12: 任务清理资源
+  TEST 2: 父子任务关系维护
 ========================================
-  任务创建成功, TCB=0x65f
-  任务已挂起
-  任务已删除 (原TCB cap=0x65f)
-  [PASS] A12
+  [2.1] 创建父任务和子任务...
+  父任务创建成功
+  父任务描述符:
+    任务控制块权能:    0x463
+    地址空间权能:     0x407
+    权能空间权能:     0x401
+    IPC缓冲区地址:    0x10000000
+    栈指针:           0x10017e10
+  子任务创建成功
+  子任务描述符:
+    任务控制块权能:    0x57b
+    地址空间权能:     0x44f
+    权能空间权能:     0x44b
+    IPC缓冲区地址:    0x10000000
+    栈指针:           0x10017e00
+  收到子任务通信, 标识=0x61 (继承自父任务)
+  子任务继承端点权能 (标识=0x61): 0x8
+  [PASS] 2.1: 正常父子关系
+
+  [2.2] 异常测试: 超过内存, 子任务创建失败...
+sel4test: vka_alloc_object_at_maybe_dev@object.h:47 Failed to allocate cslot: error 1
+sel4test: create_fault_endpoint@process.c:488 Failed to allocate fault endpoint: 1
+
+  第 25 个子任务配置失败, 返回值=-1 (资源耗尽)
+  成功创建 24 个子任务后资源耗尽, 内核正确返回错误
+  [PASS] 2.2: 超过内存时子任务创建失败
+  父任务 任务权能=0x463 地址空间权能=0x407 仍存在, 未受子任务创建失败影响
+
+  [2.3] 异常测试: 非法优先级(0xFFFF), 子任务创建失败...
+<<seL4(CPU 0) [decodeSetPriority/1168 T0xffff80017ffdc200 "root_thread" @1200007a0]: TCB SetPriority: Requested priority 65535 t>
+  设置非法优先级0xFFFF: 返回值=4
+  内核拒绝非法优先级, 返回值=4
+  [PASS] 2.3: 非法优先级被正确拒绝
+
+  [PASS] TEST 2: 全部子测试完成
 
 ========================================
-  TEST A13: 任务状态转换
+  TEST 3: 任务清理资源
 ========================================
-  任务配置成功, TCB=0x754
-  任务已启动 (就绪 -> 运行)
-app: started (argc=1
-Warning: using printf before serial is set up. This only works as your
-pr  任务运行中, 即将�intf is backed by seL4_Debug_PutChar()
-arintf is backed by )
-app: calling endpoint cap=0x8, will block
-��过 seL4_Call 阻塞
-  等待任务 IPC (任务应已阻塞)...
-  收到 IPC, badge=0x61 (运行 -> 阻塞)
-  已app: got reply, entering i Reply (阻塞 -> 就绪 -> 运行)
-  状态转换: 就绪 -> 运行 -> 阻塞(IPC) -> 就绪 -> 运行
-  [PASS] dle
-A13
+  [3.1] 正常结束: 创建子任务, 子任务自行完成后清理...
+  创建子任务前: 分配测试页面, 权能=0x687
+  子任务创建成功
+    任务控制块权能:    0x719
+    地址空间权能:     0x687
+    权能空间权能:     0x684
+  创建子任务后: 分配测试页面, 权能=0x77e
+  等待子任务自行执行完毕...
+  子任务已自行结束
+  子任务已正常销毁
+    原任务控制块权能: 0x719 (已释放)
+    原地址空间权能:   0x687 (已释放)
+    原权能空间权能:   0x684 (已释放)
+  销毁子任务后: 分配测试页面, 权能=0x787
+  [PASS] 3.1: 正常结束资源清理
+
+  [3.2] 强制撤销: 创建子任务(死循环), 主进程强制撤销...
+  创建子任务前: 分配测试页面, 权能=0x787
+  子任务已启动(死循环)
+    任务控制块权能:    0x82f
+    地址空间权能:     0x787
+    权能空间权能:     0x785
+  创建子任务后: 分配测试页面, 权能=0x80b
+  子任务已强制挂起
+  子任务已强制销毁
+    原任务控制块权能: 0x82f (已释放)
+    原地址空间权能:   0x787 (已释放)
+    原权能空间权能:   0x785 (已释放)
+  销毁子任务后: 分配测试页面, 权能=0x847
+  [PASS] 3.2: 强制撤销资源清理
+
+  [PASS] TEST 3: 全部子测试完成
 
 ========================================
-  TEST A14: 任务调度
+  TEST 4: 任务状态转换
 ========================================
-  � 10 个不同优先级任务:
-    任务0: priority=255 TCB=0x8b2
-app: started (argc=0
-Warning: using printf before serial is set up. This only works as your
-printf is back    任务1: priority=254 TCB=0x9ed by seL4_Debug_PutChar()
-arintf is backed by )
-app: entering idle loop
-97
-    任务2: priority=253 TCB=0xafa
-    任务3: priority=252 TCB=0xbde
-    任务4: priority=251 TCB=0xd3e
-    任务5: priority=250 TCB=0xe25
-    任务6: priority=249 TCB=0xf0b
-    任务7: priority=248 TCB=0x1062
-    任务8: priority=247 TCB=0x114e
-    任务9: priority=246 TCB=0x12a9
+  [4.1] 运行态: 启动任务...
+  任务已启动 (就绪 -> 运行), 任务权能=0x8da
+  [PASS] 4.1: 运行态
+
+  [4.2] 阻塞态: 任务通过通信阻塞...
+  等待任务通信 (任务从运行 -> 阻塞)...
+  收到通信, 标识=0x61 (任务已阻塞)
+  已回复 (阻塞 -> 就绪 -> 运行)
+  状态转换: 就绪 -> 运行 -> 阻塞(通信) -> 就绪 -> 运行
+  [PASS] 4.2: 阻塞态
+
+  [PASS] TEST 4: 全部子测试完成
+
+========================================
+  TEST 5: 任务调度
+========================================
+  [5.1] 创建10个不同优先级任务...
+    任务0: priority=255 任务权能=0xa44
+    任务1: priority=254 任务权能=0xb38
+    任务2: priority=253 任务权能=0xc18
+    任务3: priority=252 任务权能=0xd7d
+    任务4: priority=251 任务权能=0xe56
+    任务5: priority=250 任务权能=0xfc1
+    任务6: priority=249 任务权能=0x1095
+    任务7: priority=248 任务权能=0x11ee
+    任务8: priority=247 任务权能=0x12ce
+    任务9: priority=246 任务权能=0x1426
 
   调度器状态:
 Dumping all tcbs!
 Name                                            State           IP                       Prio    Core
 --------------------------------------------------------------------------------------
-                                  A14_t9                restart 0x1200001d8                      246    0
-                                  A14_t8                restart 0x1200001d8                      247    0
-                                  A14_t7                restart 0x1200001d8                      248    0
-                                  A14_t6                restart 0x1200001d8                      249    0
-                                  A14_t5                restart 0x1200001d8                      250    0
-                                  A14_t4                restart 0x1200001d8                      251    0
-                                  A14_t3                restart 0x1200001d8                      252    0
-                                  A14_t2                restart 0x1200001d8                      253    0
-                                  A14_t1                restart 0x1200001d8                      254    0
-                                  A14_t0                running 0x1200006fc                      255    0
-                                       8                running 0x1200006fc                      255    0
-                                       8                running 0x1200006fc                      255    0
-                              A11_parent                running 0x1200006fc                      255    0
-                                A10_task                running 0x1200006fc                      255    0
+                                   t5_p9                restart 0x1200001d8                      246    0
+                                   t5_p8                restart 0x1200001d8                      247    0
+                                   t5_p7                restart 0x1200001d8                      248    0
+                                   t5_p6                restart 0x1200001d8                      249    0
+                                   t5_p5                restart 0x1200001d8                      250    0
+                                   t5_p4                restart 0x1200001d8                      251    0
+                                   t5_p3                restart 0x1200001d8                      252    0
+                                   t5_p2                restart 0x1200001d8                      253    0
+                                   t5_p1                restart 0x1200001d8                      254    0
+                                   t5_p0        blocked on send 0                        255    0
+                                       8        blocked on send 0x1200004e8                      255    0
+                                       8        blocked on send 0x1200004e8                      255    0
+                            test2_parent        blocked on send 0                        255    0
+                              test1_task        blocked on send 0                        255    0
                              idle_thread                   idle 0                          0    0
-                             root_thread                running 0x120000730                      255    0
+                             root_thread                running 0x1200007a0                      255    0
+  [PASS] 5.1: 不同优先级任务调度
 
-  高优先级任务先运行, 低优先级任务后运行
-  [PASS] A14
+  [5.2] 异常测试: 错误优先级设置...
+  尝试设置优先级为超范围值0xFFFF...
+<<seL4(CPU 0) [decodeSetPriority/1168 T0xffff80017ffdc200 "root_thread" @1200007a0]: TCB SetPriority: Requested priority 65535 t>
+  设置优先级返回 4
+  内核拒绝超范围优先级, 返回值=4
+  [PASS] 5.2: 超范围优先级被正确拒绝
+
+  [PASS] TEST 5: 全部子测试完成
 
 ========================================
-  SUMMARY: 5 passed, 0 failed
+  TEST 6: 内存空间分配
 ========================================
+  [6.1] 内存申请, 打印内存信息...
+  成功申请 16 个内存页面 (每页 16384 字节)
+  已申请内存总量: 262144 字节
+  内存信息:
+    页面0: 权能=0x1587
+    页面1: 权能=0x1586
+    页面2: 权能=0x157b
+    页面3: 权能=0x157a
+    页面4: 权能=0x1577
+    页面5: 权能=0x1576
+    页面6: 权能=0x1571
+    页面7: 权能=0x1570
+    页面8: 权能=0x156d
+    页面9: 权能=0x156c
+    页面10: 权能=0x1565
+    页面11: 权能=0x1564
+    页面12: 权能=0x1561
+    页面13: 权能=0x1560
+    页面14: 权能=0x1555
+    页面15: 权能=0x1554
+  [PASS] 6.1: 内存申请成功
+
+  [6.2] 释放内存, 打印内存信息...
+  已释放 8 个内存页面 (131072 字节)
+  剩余已申请: 8 个内存页面 (131072 字节)
+  已释放全部 16 个内存页面
+  [PASS] 6.2: 释放内存成功
+
+  [6.3] 申请超过可用内存...
+sel4test: vka_alloc_object_at_maybe_dev@object.h:47 Failed to allocate cslot: error 1
+  第 1206 页申请失败, 返回值=1 (可用内存耗尽)
+  成功申请 1205 个内存页面后可用内存耗尽 (共 19742720 字节)
+  已释放所有超额页面
+  [PASS] 6.3: 超过可用内存时内核正确返回错误
+
+  [PASS] TEST 6: 全部子测试完成
+
+========================================
+  TEST 7: 权能分配
+========================================
+  源权能: 端点 权能=0x1585
+  初始权能信息:
+    权能空间根=0x2 权能=0x1585 深度=64
+    端点权能:       0x1585
+
+  [7.1] 调用权能传递, 查看是否传递成功...
+  权能传递成功: 源 权能=0x1585 -> 目标 权能=0x1584
+  删除传递后的权能: 返回值=0 (0=成功)
+  [PASS] 7.1: 权能传递成功
+
+  [7.2] 更新权能, 查看是否更新成功...
+  创建权能成功: 源权能=0x1585 -> 目标权能=0x1584, 标识=0x42
+  权能更新成功: 标识从 0x42 更新为 0x99
+  [PASS] 7.2: 更新权能成功
+
+  [7.3] 传递不属于初始权能集合的权能...
+<<seL4(CPU 0) [decodeCNodeInvocation/101 T0xffff80017ffdc200 "root_thread" @1200007a0]: CNode Copy/Mint/Move/Mutate: Invalid sou>
+  传递非法权能(权能=0xdead): 返回值=6
+  内核正确拒绝传递不属于初始权能集合的权能
+  [PASS] 7.3: 非法权能传递被正确拒绝
+
+  [PASS] TEST 7: 全部子测试完成
+
+========================================
+  TEST 8: CPU资源分配
+========================================
+  [8.1] 启动多个任务, 查看CPU资源...
+    任务0: 优先级=254 权能=0x165e
+    任务1: 优先级=252 权能=0x17b0
+    任务2: 优先级=250 权能=0x188f
+    任务3: 优先级=248 权能=0x19e2
+    任务4: 优先级=246 权能=0x1b39
+  CPU资源状态 (多个任务运行中):
+Dumping all tcbs!
+Name                                            State           IP                       Prio    Core
+--------------------------------------------------------------------------------------
+                                t8_task4                restart 0x1200001d8                      246    0
+                                t8_task3                restart 0x1200001d8                      248    0
+                                t8_task2                restart 0x1200001d8                      250    0
+                                t8_task1                restart 0x1200001d8                      252    0
+                                t8_task0                restart 0x1200001d8                      254    0
+                                   t5_p9                restart 0x1200001d8                      246    0
+                                   t5_p8                restart 0x1200001d8                      247    0
+                                   t5_p7                restart 0x1200001d8                      248    0
+                                   t5_p6                restart 0x1200001d8                      249    0
+                                   t5_p5                restart 0x1200001d8                      250    0
+                                   t5_p4                restart 0x1200001d8                      251    0
+                                   t5_p3                restart 0x1200001d8                      252    0
+                                   t5_p2                restart 0x1200001d8                      253    0
+                                   t5_p1                restart 0x1200001d8                      254    0
+                                   t5_p0        blocked on send 0                        255    0
+                                       8        blocked on send 0x1200004e8                      255    0
+                                       8        blocked on send 0x1200004e8                      255    0
+                            test2_parent        blocked on send 0                        255    0
+                              test1_task        blocked on send 0                        255    0
+                             idle_thread                   idle 0                          0    0
+                             root_thread                running 0x1200007a0                      255    0
+  [PASS] 8.1: 启动多个任务成功
+
+  [8.2] 调整任务的时间片, 查看CPU资源...
+  任务0: 优先级 254 -> 245, 返回值=0
+  任务4: 优先级 246 -> 254, 返回值=0
+  调整后CPU资源状态:
+Dumping all tcbs!
+Name                                            State           IP                       Prio    Core
+--------------------------------------------------------------------------------------
+                                t8_task4                restart 0x1200001d8                      254    0
+                                t8_task3                restart 0x1200001d8                      248    0
+                                t8_task2                restart 0x1200001d8                      250    0
+                                t8_task1                restart 0x1200001d8                      252    0
+                                t8_task0                restart 0x1200001d8                      245    0
+                                   t5_p9                restart 0x1200001d8                      246    0
+                                   t5_p8                restart 0x1200001d8                      247    0
+                                   t5_p7                restart 0x1200001d8                      248    0
+                                   t5_p6                restart 0x1200001d8                      249    0
+                                   t5_p5                restart 0x1200001d8                      250    0
+                                   t5_p4                restart 0x1200001d8                      251    0
+                                   t5_p3                restart 0x1200001d8                      252    0
+                                   t5_p2                restart 0x1200001d8                      253    0
+                                   t5_p1                restart 0x1200001d8                      254    0
+                                   t5_p0        blocked on send 0                        255    0
+                                       8        blocked on send 0x1200004e8                      255    0
+                                       8        blocked on send 0x1200004e8                      255    0
+                            test2_parent        blocked on send 0                        255    0
+                              test1_task        blocked on send 0                        255    0
+                             idle_thread                   idle 0                          0    0
+                             root_thread                running 0x1200007a0                      255    0
+  [PASS] 8.2: 调整任务时间片成功
+
+  [8.3] 设置时间片非法值, 查看CPU资源...
+<<seL4(CPU 0) [decodeSetPriority/1168 T0xffff80017ffdc200 "root_thread" @1200007a0]: TCB SetPriority: Requested priority 65535 t>
+  设置优先级为超范围值0xFFFF: 返回值=4
+  内核拒绝超范围时间片参数
+  设置非法值后CPU资源状态:
+Dumping all tcbs!
+Name                                            State           IP                       Prio    Core
+--------------------------------------------------------------------------------------
+                                t8_task4                restart 0x1200001d8                      254    0
+                                t8_task3                restart 0x1200001d8                      248    0
+                                t8_task2                restart 0x1200001d8                      250    0
+                                t8_task1                restart 0x1200001d8                      252    0
+                                t8_task0                restart 0x1200001d8                      245    0
+                                   t5_p9                restart 0x1200001d8                      246    0
+                                   t5_p8                restart 0x1200001d8                      247    0
+                                   t5_p7                restart 0x1200001d8                      248    0
+                                   t5_p6                restart 0x1200001d8                      249    0
+                                   t5_p5                restart 0x1200001d8                      250    0
+                                   t5_p4                restart 0x1200001d8                      251    0
+                                   t5_p3                restart 0x1200001d8                      252    0
+                                   t5_p2                restart 0x1200001d8                      253    0
+                                   t5_p1                restart 0x1200001d8                      254    0
+                                   t5_p0        blocked on send 0                        255    0
+                                       8        blocked on send 0x1200004e8                      255    0
+                                       8        blocked on send 0x1200004e8                      255    0
+                            test2_parent        blocked on send 0                        255    0
+                              test1_task        blocked on send 0                        255    0
+                             idle_thread                   idle 0                          0    0
+                             root_thread                running 0x1200007a0                      255    0
+  [PASS] 8.3: 非法时间片值测试完成
+
+  [PASS] TEST 8: 全部子测试完成
+
+========================================
+  TEST 10: 上下文保存与恢复
+========================================
+  创建子任务...
+  子任务已启动, 任务权能=0x1c38
+
+  [10.1] 切换前读取任务寄存器...
+  切换前任务状态:
+    程序计数器:  0x1200004e8
+    栈指针:     0x10017c20
+    返回地址:   0x1200005e8
+
+  进行上下文切换 (回复子任务 -> 让出CPU -> 再次等待通信)...
+
+  [10.2] 切换后读取任务寄存器...
+  切换后任务状态:
+    程序计数器:  0x1200004e8
+    栈指针:     0x10017c20
+    返回地址:   0x1200005e8
+
+  上下文比较:
+    程序计数器: 切换前=0x1200004e8 切换后=0x1200004e8 (一致)
+    栈指针:     切换前=0x10017c20 切换后=0x10017c20 (一致)
+    返回地址:   切换前=0x1200005e8 切换后=0x1200005e8 (一致)
+  栈指针上下文保存恢复正确
+  [PASS] TEST 10: 上下文保存与恢复测试完成
+
+========================================
+  TEST 11: 内核计数器的管理与读取
+========================================
+  [11.1] 读取内核计数器并打印...
+  初始计数器值: 1538971345
+  子任务已创建, 任务权能=0x1d38
+  子任务运行期间:
+    起始计数器:  1539686447
+    结束计数器:  1540031154
+    经过周期数:  344707
+  子任务挂起后计数器: 1541085553
+  空转后计数器:      1541771325
+  连续读取计数器:
+    第1次: 1542315879
+    第2次: 1542531858
+    第3次: 1542747854
+    第4次: 1542963856
+    第5次: 1543179858
+  测试总耗时周期数: 4498668
+  [PASS] 11.1: 内核计数器读取完成
+
+  [PASS] TEST 11: 全部子测试完成
+
+========================================
+  TEST 12: 中断的响应与处理
+========================================
+  主进程注册通信服务...
+  注册完成
+
+  [12.1] 查看打印中断状态寄存器...
+  通过 IpcRegister 获取的中断相关状态:
+    定时器当前值(TVAL):    8385475119664031092
+    系统稳定计数器(rdtime): 1545880872
+  中断状态说明:
+    龙芯中断状态寄存器(ESTAT)为内核态CSR, 用户态无法直接读取
+    内核通过 IpcRegister 将定时器信息传递给用户态
+  [PASS] 12.1: 中断状态寄存器查看完成
+
+  [12.2] 查看中断请求及其优先级...
+  等待定时器中断(a5标志位)...
+  检测到中断! a5标志位=1
+  中断请求信息:
+    中断类型: 定时器中断(TIMER)
+    ECFG寄存器IM字段[12:0]控制中断掩码
+    中断优先级由硬件中断号决定: SWI0-1, HWI0-7, PMC, TIMER, IPI
+    当前触发的是TIMER中断(位11)
+  [PASS] 12.2: 中断请求及其优先级查看完成
+
+  [PASS] TEST 12: 全部子测试完成
+
+========================================
+  TEST 13: 中断的上下文保存与恢复
+========================================
+  注册完成
+
+  中断前读取寄存器状态...
+    栈指针(SP):     0x1204e3e10
+    帧指针(FP):     0x1204e3e80
+
+  等待定时器中断...
+  中断已到达, a5=1
+
+  中断后读取寄存器状态...
+    栈指针(SP):     0x1204e3e10
+    帧指针(FP):     0x1204e3e80
+
+  中断前后寄存器比较:
+    SP: 0x1204e3e10 -> 0x1204e3e10 (一致)
+    FP: 0x1204e3e80 -> 0x1204e3e80 (一致)
+  栈指针中断前后一致, 上下文保存恢复正确
+  [PASS] TEST 13: 中断上下文保存与恢复测试完成
+
+========================================
+  TEST 14: 任务切换时间的测试
+========================================
+  创建 10 个空闲进程...
+    空闲进程0: 任务权能=0x1e35
+    空闲进程1: 任务权能=0x1f15
+    空闲进程2: 任务权能=0x398
+    空闲进程3: 任务权能=0x667
+    空闲进程4: 任务权能=0x7b5
+    空闲进程5: 任务权能=0x14e9
+    空闲进程6: 任务权能=0x161d
+    空闲进程7: 任务权能=0x1775
+    空闲进程8: 任务权能=0x184c
+    空闲进程9: 任务权能=0x19a7
+  10 个空闲进程全部启动完成
+
+  创建客户端进程...
+  端点权能: 0x1adf
+
+  预热中...
+  预热完成
+
+  开始5轮任务切换时间测试...
+  5轮通信+任务切换完成
+    总耗时周期数:  661
+    平均每次切换:  132 周期 (0.132 微秒)
+  [PASS] TEST 14: 任务切换时间测试完成
+
+========================================
+  TEST 15: 中断响应时间的测试
+========================================
+  测量中断响应时间(5轮取平均)...
+    第1轮: 响应时间=83 周期 (tval=37071 time_start=1573053051)
+    第2轮: 响应时间=34 周期 (tval=194829 time_start=1573695344)
+    第3轮: 响应时间=33 周期 (tval=186237 time_start=1574503941)
+    第4轮: 响应时间=40 周期 (tval=186164 time_start=1575304011)
+    第5轮: 响应时间=63 周期 (tval=186252 time_start=1576103940)
+
+  平均中断响应时间: 50 周期 (0.050 微秒)
+  [PASS] TEST 15: 中断响应时间测试完成
+
+========================================
+  TEST 9: 通信密钥分配
+========================================
+  [9.1] 查看任务创建时的通信密钥...
+  主进程注册通信服务...
+  注册完成, 通信密钥=0xfd846279
+  [PASS] 9.1: 通信密钥分配完成
+  子任务已启动
+
+  [9.4] 任务切换或通信的身份验证...
+  任务切换通信身份验证密钥17: 内核通过密钥和标识验证通信双方身份
+  [PASS] 9.4: 任务切换通信身份验证完成
